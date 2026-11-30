@@ -1,5 +1,5 @@
 
-name: My First CI Pipeline
+name: Java Maven CI Pipeline
 
 on:
   push:
@@ -11,15 +11,19 @@ on:
       - main
 
 jobs:
-  first-job:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Welcome Message
-        run: echo "Hello Suhail! My first CI pipeline is running."
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Check Java Version
-        run: java -version
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
 
-      - name: Check Git Version
-        run: git --version
+      - name: Build and Test with Maven
+        run: mvn -B clean verify
