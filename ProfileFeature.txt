@@ -1,0 +1,4 @@
+Profile Feature
+- User can view profile
+- User can update profile
+- User can change profile picture
